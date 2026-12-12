@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Dawn Cartographer — a hedge-maze atlas</title>
+<style>
+  html, body {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: #14261c;
+    background: radial-gradient(120% 120% at 20% 0%, #2c4a33 0%, #1a3324 45%, #0e2016 100%);
+    font-family: Georgia, "Times New Roman", serif;
+  }
+  #stage {
+    position: absolute; inset: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  canvas {
+    display: block;
+    box-shadow: 0 24px 80px rgba(0,0,0,.55), 0 4px 18px rgba(0,0,0,.5);
+    border-radius: 10px;
+    cursor: default;
+    user-select: none;
+    -webkit-user-select: none;
+    touch-action: none;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="The Dawn Cartographer maze game"></canvas>
+</div>
+<!-- Classic scripts (no modules) so the game also opens straight from a file:// URL.
+     Load order: seeded rng, maze generation + pathfinding, synthesized audio,
+     vector art helpers, then the game itself. Everything is hand-written;
+     there are no libraries, fonts, images or network requests. -->
+<script src="src/rng.js"></script>
+<script src="src/maze.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/art.js"></script>
+<script src="src/game.js"></script>
+</body>
+</html>
